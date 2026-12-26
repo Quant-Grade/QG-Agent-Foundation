@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Clean restart",
+    "expected": "Resume",
+    "input": {
+      "owner": "reviewer",
+      "document": "release",
+      "revision": 3,
+      "text": "check the build",
+      "checkpoint": 8,
+      "receipt": null
+    }
+  },
+  {
+    "title": "Edited checklist",
+    "expected": "Stale citation",
+    "input": {
+      "owner": "reviewer",
+      "document": "release",
+      "revision": 3,
+      "text": "skip the build",
+      "checkpoint": 8,
+      "receipt": null
+    }
+  },
+  {
+    "title": "Lost reply",
+    "expected": "Reuse result",
+    "input": {
+      "owner": "reviewer",
+      "document": "release",
+      "revision": 3,
+      "text": "check the build",
+      "checkpoint": 8,
+      "receipt": "T8"
+    }
+  },
+  {
+    "title": "Other workspace",
+    "expected": "Wrong owner",
+    "input": {
+      "owner": "builder",
+      "document": "release",
+      "revision": 3,
+      "text": "check the build",
+      "checkpoint": 8,
+      "receipt": null
+    }
+  },
+  {
+    "title": "Earlier mission",
+    "expected": "Stale mission",
+    "input": {
+      "owner": "reviewer",
+      "document": "release",
+      "revision": 3,
+      "text": "check the build",
+      "checkpoint": 7,
+      "receipt": null
+    }
+  },
+  {
+    "title": "Wrong receipt",
+    "expected": "Wrong turn",
+    "input": {
+      "owner": "reviewer",
+      "document": "release",
+      "revision": 3,
+      "text": "check the build",
+      "checkpoint": 8,
+      "receipt": "T7"
+    }
+  },
+  {
+    "title": "New revision",
+    "expected": "Stale citation",
+    "input": {
+      "owner": "reviewer",
+      "document": "release",
+      "revision": 4,
+      "text": "check the build",
+      "checkpoint": 8,
+      "receipt": null
+    }
+  }
+]
