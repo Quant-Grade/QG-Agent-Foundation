@@ -10,11 +10,9 @@ I wanted to give a new researcher the team’s tools without giving it another r
 
 A shared document may change while two agents are working. A citation needs to keep identifying the earlier revision so that a reviewer can reconstruct the original decision.
 
-![Role → Workspace → Evidence → Checkpoint. Same title. Different revision. Recheck citation.](docs/decision.svg)
+![Revision 3 with the original instruction resumes. Edited words or a new revision both invalidate the citation.](docs/decision.svg)
 
-**Implemented foundation · restart exercise.** The design notes describe the wider project. The public exercise isolates one behavior with sample data. Operational inputs and the wider implementation stay private.
-
-A researcher should be able to return to an unfinished task, identify the exact document it used and continue from the last accepted decision. Recreating that behavior requires more than copying a conversation. The role, evidence and task revision each have to agree.
+The offline restart check holds the workspace and assignment steady. Editing the text breaks the citation. Restoring the text under a new revision also breaks it. The exercise uses synthetic identities and never starts an agent.
 
 ## From a template to a committed turn
 
@@ -35,9 +33,9 @@ Consider a document titled “Release checklist” that has changed twice. Match
 
 If the caller loses a response after work has been committed, the previous turn identity is the place to look. Repeating the work under a fresh identifier may create a second result. The archived distribution and later implementation differ here, which is why this guide preserves both perspectives.
 
-## Try the public edition
+## Change one part of the citation
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 7 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![Clean restart — Resume](art/first.svg)
 
@@ -57,7 +55,7 @@ Start with the clean restart. Switch to the edited checklist, then try the lost 
 
 This exercise checks synthetic identities, document fingerprints and turn receipts in memory. It does not start an agent or grant access to files.
 
-**Look closer.** Change the words under the same document title. Then restore them and retry a committed turn. The first path should block reuse. The second should find the receipt.
+Change the words under the same document title. Then restore them and retry a committed turn. The first path should block reuse. The second should find the receipt.
 
 ### Run locally
 
